@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Email List Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #17a2b8;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .email-link {
+            color: #17a2b8;
+            text-decoration: none;
+            font-size: 16px;
+            margin-left: 20px;
+        }
+        
+        .email-link:hover {
+            text-decoration: underline;
+        }
+        
+        .form-container {
+            background-color: #e7f3f3;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px auto;
+            max-width: 500px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: inline-block;
+            width: 100px;
+            text-align: right;
+            margin-right: 15px;
+            color: #17a2b8;
+            font-weight: bold;
+        }
+        
+        input[type="text"], input[type="email"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 200px;
+        }
+        
+        .books-section {
+            margin-top: 30px;
+        }
+        
+        .books-title {
+            color: #17a2b8;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .book-option {
+            margin: 10px 0;
+            padding-left: 40px;
+        }
+        
+        .book-option input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        
+        .submit-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 10px 20px;
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #138496;
+        }
+        
+        .result-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .info-table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+        
+        .info-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        .info-table .label {
+            background-color: #e7f3f3;
+            font-weight: bold;
+            width: 30%;
+        }
+        
+        .books-table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+        
+        .books-table th {
+            background-color: #e7f3f3;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+            font-weight: bold;
+        }
+        
+        .books-table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .view-cookies-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 8px 15px;
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .view-cookies-btn:hover {
+            background-color: #138496;
+        }
+        
+        .back-home-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 8px 15px;
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            width: fit-content;
+        }
+        
+        .back-home-btn:hover {
+            background-color: #138496;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="container">
+            <h1>Welcome to the Download Application</h1>
+            <a href="#" class="email-link" onclick="showPage('register')">Join our email list</a>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register" class="page">
+        <div class="container">
+            <h1>My Email List Application</h1>
+            <h2>Join our email list</h2>
+            
+            <div class="form-container">
+                <form id="registerForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="firstName">First Name:</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">Last Name:</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="books-section">
+                        <div class="books-title">Select Books:</div>
+                        
+                        <div class="book-option">
+                            <input type="checkbox" id="book1" name="books" value="Murach's HTML5 and CSS3">
+                            <label for="book1">Murach's HTML5 and CSS3</label>
+                        </div>
+                        
+                        <div class="book-option">
+                            <input type="checkbox" id="book2" name="books" value="Murach's JavaScript">
+                            <label for="book2">Murach's JavaScript</label>
+                        </div>
+                        
+                        <div class="book-option">
+                            <input type="checkbox" id="book3" name="books" value="Murach's JavaScript and jQuery">
+                            <label for="book3">Murach's JavaScript and jQuery</label>
+                        </div>
+                        
+                        <div class="book-option">
+                            <input type="checkbox" id="book4" name="books" value="Murach's jQuery">
+                            <label for="book4">Murach's jQuery</label>
+                        </div>
+                        
+                        <div class="book-option">
+                            <input type="checkbox" id="book5" name="books" value="Murach's Java Servlets and JSP">
+                            <label for="book5">Murach's Java Servlets and JSP</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Join Now</button>
+                </form>
+            </div>
+            
+            <div class="footer">© My Email List Application</div>
+        </div>
+    </div>
+
+    <!-- Download/Thank You Page -->
+    <div id="download" class="page">
+        <div class="container">
+            <h1>My Email List Application</h1>
+            <h2>Thank you for registering!</h2>
+            
+            <div class="result-container">
+                <table class="info-table">
+                    <tr>
+                        <td class="label">Name</td>
+                        <td id="displayName"></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Email</td>
+                        <td id="displayEmail"></td>
+                    </tr>
+                </table>
+                
+                <h3 style="color: #17a2b8; text-align: center; margin: 30px 0;">Books you selected:</h3>
+                
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                        </tr>
+                    </thead>
+                    <tbody id="selectedBooks">
+                    </tbody>
+                </table>
+                
+                <a href="#" class="view-cookies-btn" onclick="showPage('cookies')">View Cookie Books</a>
+            </div>
+            
+            <div class="footer">© My Email List Application</div>
+        </div>
+    </div>
+
+    <!-- Cookie Information Page -->
+    <div id="cookies" class="page">
+        <div class="container">
+            <h1>My Email List Application</h1>
+            <h2>Cookies Information</h2>
+            
+            <div class="result-container">
+                <table class="info-table">
+                    <tr>
+                        <td class="label">First Name (from cookie)</td>
+                        <td id="cookieFirstName"></td>
+                    </tr>
+                </table>
+                
+                <h3 style="color: #17a2b8; text-align: center; margin: 30px 0;">Books from Cookie:</h3>
+                
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cookieBooks">
+                    </tbody>
+                </table>
+                
+                <a href="#" class="back-home-btn" onclick="showPage('home')">Back to Home</a>
+            </div>
+            
+            <div class="footer">© My Email List Application</div>
+        </div>
+    </div>
+
+    <script>
+        // Store user data in memory
+        let userData = {};
+
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            const firstName = formData.get('firstName');
+            const lastName = formData.get('lastName');
+            const email = formData.get('email');
+            const selectedBooks = formData.getAll('books');
+            
+            // Store data
+            userData = {
+                firstName,
+                lastName,
+                email,
+                books: selectedBooks
+            };
+            
+            // Display results on download page
+            document.getElementById('displayName').textContent = `${firstName} ${lastName}`;
+            document.getElementById('displayEmail').textContent = email;
+            
+            // Display selected books
+            const booksTableBody = document.getElementById('selectedBooks');
+            booksTableBody.innerHTML = '';
+            
+            selectedBooks.forEach(book => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${book}</td>`;
+                booksTableBody.appendChild(row);
+            });
+            
+            // Update cookie page data
+            document.getElementById('cookieFirstName').textContent = firstName;
+            const cookieBooksBody = document.getElementById('cookieBooks');
+            cookieBooksBody.innerHTML = '';
+            
+            selectedBooks.forEach(book => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${book}</td>`;
+                cookieBooksBody.appendChild(row);
+            });
+            
+            // Show download page
+            showPage('download');
+        }
+    </script>
+</body>
+</html>
